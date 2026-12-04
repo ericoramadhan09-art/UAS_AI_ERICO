@@ -106,8 +106,18 @@ nav button.on{color:var(--pri);background:#1f6feb14}nav button.on span{animation
 <script>
 let T = sessionStorage.getItem('tk'), NAMA = sessionStorage.getItem('nm') || '', FOTO = '', HIST = [], STAT = [], FIL = 'Semua';
 const $ = id => document.getElementById(id);
-const run = (fn, ...a) => new Promise((ok, no) => google.script.run.withSuccessHandler(ok).withFailureHandler(e => {
-  if (/Sesi habis/.test(e.message)) doLogout(true); no(e); })[fn](...a));
+// >>> Paste your Apps Script Web app URL (ends with /exec) here <<<
+const API_URL = 'PASTE_WEB_APP_URL_HERE';
+const run = async (fn, ...args) => {
+  if (API_URL.includes('PASTE_')) throw new Error('API_URL belum diisi di index.html');
+  let j;
+  try {
+    const r = await fetch(API_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ fn, args }) });
+    j = await r.json();
+  } catch (e) { throw new Error('Tidak bisa terhubung ke server. Cek koneksi / URL API.'); }
+  if (!j.ok) { if (/Sesi habis/.test(j.error)) doLogout(true); throw new Error(j.error); }
+  return j.data;
+};
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 function toast(m) { const t = $('toast'); t.textContent = m; t.classList.add('show'); setTimeout(() => t.classList.remove('show'), 2200); }
 
