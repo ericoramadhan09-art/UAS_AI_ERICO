@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root{--bg:#f4f6fa;--card:#fff;--tx:#1b2433;--mut:#6b7686;--pri:#1f6feb;--in:#1a9d5c;--out:#e5712b;--bd:#e2e6ee}
+@media(prefers-color-scheme:dark){:root{--bg:#10151d;--card:#1a212c;--tx:#e8edf5;--mut:#93a0b3;--bd:#2a3342}}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--tx);padding-bottom:84px}
+.hide{display:none!important}
+/* animations */
+@keyframes up{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+@keyframes pop{from{opacity:0;transform:scale(.88) translateY(20px)}to{opacity:1;transform:none}}
+@keyframes sheetUp{from{transform:translateY(100%)}to{transform:none}}
+@keyframes slideDown{from{opacity:0;transform:translateY(-16px)}to{opacity:1;transform:none}}
+@keyframes shimmer{to{background-position:-200% 0}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes bounce{0%,100%{transform:translateY(0)}40%{transform:translateY(-6px)}70%{transform:translateY(1px)}}
+@keyframes shake{0%,100%{transform:none}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+@keyframes flash{from{background:#1a9d5c33}to{background:var(--bg)}}
+.flash{animation:flash 1s ease}
+.pickbox{background:#1f6feb0f;border:1.5px dashed var(--pri);border-radius:14px;padding:4px 14px 14px;margin-bottom:6px}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+section:not(.hide){animation:fade .3s ease}
+.card,.item,.chips{animation:up .45s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i,0)*70ms)}
+/* login */
+#login{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px;background:var(--pri)}
+.lbox{width:100%;max-width:380px;background:var(--card);border-radius:22px;padding:28px 24px;box-shadow:0 20px 50px rgba(0,0,0,.25);animation:pop .6s cubic-bezier(.2,.9,.3,1.2) both}
+.lbox.bad{animation:shake .4s}
+.logo{width:64px;height:64px;border-radius:18px;background:var(--pri);display:flex;align-items:center;justify-content:center;font-size:32px;margin-bottom:14px;animation:float 3s ease-in-out infinite}
+h1{margin:0 0 4px;font-size:24px}.sub{color:var(--mut);font-size:14px;margin:0 0 8px}
+/* header */
+header{background:var(--pri);color:#fff;padding:20px 18px 54px;border-radius:0 0 26px 26px;animation:slideDown .5s ease both}
+.top{display:flex;justify-content:space-between;align-items:center;max-width:600px;margin:0 auto}
+header h2{margin:0;font-size:20px}header small{opacity:.85}
+.out-btn{background:#ffffff30;color:#fff;border:0;border-radius:12px;padding:10px 14px;font-size:14px;font-weight:600;transition:.2s}
+.out-btn:active{transform:scale(.94)}
+main{padding:0 16px;max-width:600px;margin:-36px auto 0}
+/* cards */
+.card{background:var(--card);border:1px solid var(--bd);border-radius:18px;padding:16px;margin-bottom:14px;box-shadow:0 4px 14px rgba(30,50,100,.07);transition:transform .2s,box-shadow .2s}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px}.grid .card{margin:0}
+.grid .card:hover{transform:translateY(-4px);box-shadow:0 10px 24px rgba(30,50,100,.14)}
+.ico{width:40px;height:40px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:20px;margin-bottom:10px;transition:transform .3s}
+.card:hover .ico{transform:rotate(-8deg) scale(1.15)}
+.n{font-size:30px;font-weight:800;line-height:1}.l{color:var(--mut);font-size:13px;margin-top:4px}
+label{display:block;font-size:13px;font-weight:600;margin:14px 0 6px;color:var(--mut)}
+input,select{width:100%;min-height:50px;padding:10px 14px;font-size:16px;border:1.5px solid var(--bd);border-radius:12px;background:var(--bg);color:var(--tx);outline:0;transition:border-color .2s,box-shadow .2s,transform .2s}
+input:focus,select:focus{border-color:var(--pri);box-shadow:0 0 0 4px #1f6feb22}
+.btn{width:100%;min-height:52px;margin-top:18px;border:0;border-radius:12px;background:var(--pri);color:#fff;font-size:16px;font-weight:700;transition:transform .15s,box-shadow .2s,opacity .2s;position:relative;overflow:hidden}
+.btn:hover{box-shadow:0 8px 18px rgba(31,111,235,.35);transform:translateY(-2px)}
+.btn:active{transform:scale(.97)}
+.btn.in{background:var(--in)}.btn.out{background:var(--out)}.btn.in:hover{box-shadow:0 8px 18px rgba(26,157,92,.35)}.btn.out:hover{box-shadow:0 8px 18px rgba(229,113,43,.35)}
+.btn.ghost{background:var(--bg);color:var(--tx);border:1.5px solid var(--bd)}.btn.red{background:#d33}
+.btn:disabled{opacity:.7;pointer-events:none}
+.btn:disabled::after{content:"";display:inline-block;width:14px;height:14px;margin-left:10px;vertical-align:-2px;border:2.5px solid #fff6;border-top-color:#fff;border-radius:50%;animation:spin .7s linear infinite}
+.err{color:#d33;font-size:14px;margin-top:10px;min-height:18px}
+.err:not(:empty){animation:shake .35s}
+/* list */
+.item{display:flex;justify-content:space-between;gap:10px;padding:14px 0;border-bottom:1px solid var(--bd)}
+.item:last-child{border:0}.item b{font-size:15px}.item .l{margin:2px 0}
+.tag{font-size:11px;font-weight:700;padding:3px 10px;border-radius:99px;display:inline-block}
+.tag.masuk,.tag.dalam{background:#1a9d5c22;color:var(--in)}.tag.keluar,.tag.luar{background:#e5712b22;color:var(--out)}
+.tag.dalam{animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 #1a9d5c55}50%{box-shadow:0 0 0 6px #1a9d5c00}}
+.acts{display:flex;gap:6px;margin-top:8px}
+.sm{border-radius:10px;padding:8px 14px;font-size:13px;font-weight:600;background:var(--bg);color:var(--tx);border:1px solid var(--bd);transition:.15s}
+.sm:active{transform:scale(.92)}.sm.del{color:#d33}
+.chips{display:flex;gap:8px;margin-bottom:12px;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;padding:2px}.chips::-webkit-scrollbar{display:none}
+.chip{border:1.5px solid var(--bd);background:var(--card);color:var(--mut);border-radius:99px;padding:9px 16px;font-size:14px;font-weight:600;white-space:nowrap;transition:.25s}
+.chip.on{background:var(--pri);border-color:var(--pri);color:#fff;transform:scale(1.05)}
+.empty{text-align:center;color:var(--mut);padding:30px 0}
+img.pv{width:100%;border-radius:12px;margin-top:10px;animation:pop .4s both}
+.sk{height:76px;border-radius:18px;margin-bottom:12px;background:linear-gradient(90deg,var(--card) 25%,var(--bd) 50%,var(--card) 75%);background-size:200% 100%;animation:shimmer 1.3s infinite}
+/* nav */
+nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:600px;border-radius:20px 20px 0 0;display:flex;background:var(--card);border-top:1px solid var(--bd);padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px));box-shadow:0 -6px 20px rgba(0,0,0,.06)}
+nav button{flex:1;border:0;background:none;color:var(--mut);font-size:11px;font-weight:600;padding:6px 0;border-radius:12px;transition:color .25s,background .25s}
+nav button span{display:block;font-size:20px;margin-bottom:2px}
+nav button.on{color:var(--pri);background:#1f6feb14}nav button.on span{animation:bounce .5s}
+/* modal + toast */
+.mask{position:fixed;inset:0;background:#0009;display:flex;align-items:flex-end;justify-content:center;z-index:20;animation:fade .25s}
+.sheet{background:var(--card);width:100%;max-width:600px;max-height:90vh;overflow:auto;border-radius:22px 22px 0 0;padding:20px;animation:sheetUp .35s cubic-bezier(.2,.9,.3,1)}
+.title{font-size:18px;font-weight:800;margin:4px 2px 12px}
+#toast{position:fixed;left:50%;bottom:100px;transform:translate(-50%,20px);background:#111827;color:#fff;padding:12px 20px;border-radius:99px;font-size:14px;z-index:30;opacity:0;transition:.35s cubic-bezier(.2,.9,.3,1.3);pointer-events:none}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<div id="login" class="hide"><div class="lbox">
+<div class="logo">📦</div><h1>Container Tracker</h1><p class="sub">Masuk untuk mengelola barang & kontainer</p>
+<label>Username</label><input id="u" autocomplete="username">
+<label>Password</label><input id="p" type="password" autocomplete="current-password" onkeydown="if(event.key==='Enter')doLogin()">
+<button class="btn" onclick="doLogin()">Login</button><div class="err" id="le"></div></div></div>
+
+<div id="app" class="hide">
+<header><div class="top"><div><small id="hello"></small><h2 id="hd">Dashboard</h2></div><button class="out-btn" onclick="doLogout()">Logout</button></div></header>
+<main>
+<section id="v-dash"></section><section id="v-masuk" class="hide"></section><section id="v-keluar" class="hide"></section>
+<section id="v-status" class="hide"></section><section id="v-hist" class="hide"></section>
+</main>
+<nav>
+<button data-v="dash" class="on"><span>🏠</span>Dashboard</button><button data-v="masuk"><span>📥</span>Masuk</button>
+<button data-v="keluar"><span>📤</span>Keluar</button><button data-v="status"><span>🚛</span>Status</button><button data-v="hist"><span>🕘</span>Riwayat</button></nav>
+</div>
+<div id="modal"></div><div id="toast"></div>
+
+<script>
+let T = sessionStorage.getItem('tk'), NAMA = sessionStorage.getItem('nm') || '', FOTO = '', HIST = [], STAT = [], FIL = 'Semua';
+const $ = id => document.getElementById(id);
+const run = (fn, ...a) => new Promise((ok, no) => google.script.run.withSuccessHandler(ok).withFailureHandler(e => {
+  if (/Sesi habis/.test(e.message)) doLogout(true); no(e); })[fn](...a));
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function toast(m) { const t = $('toast'); t.textContent = m; t.classList.add('show'); setTimeout(() => t.classList.remove('show'), 2200); }
+
+function show() { $('login').classList.toggle('hide', !!T); $('app').classList.toggle('hide', !T); if (T) { $('hello').textContent = 'Halo, ' + NAMA; go('dash'); } }
+function shakeLogin() { const b = document.querySelector('.lbox'); b.classList.remove('bad'); void b.offsetWidth; b.classList.add('bad'); }
+async function doLogin() {
+  $('le').textContent = '';
+  if (!$('u').value.trim() || !$('p').value) { $('le').textContent = 'Username & password wajib diisi'; return; }
+  try {
+    const r = await run('login', $('u').value, $('p').value);
+    if (!r.ok) { $('le').textContent = r.msg; shakeLogin(); return; }
+    T = r.token; NAMA = r.nama; sessionStorage.setItem('tk', T); sessionStorage.setItem('nm', NAMA); show();
+  } catch (e) { $('le').textContent = e.message; }
+}
+async function doLogout(silent) { if (T && !silent) try { await run('logout', T); } catch (e) {} T = null; sessionStorage.clear(); show(); }
+document.querySelectorAll('nav button').forEach(b => b.onclick = () => go(b.dataset.v));
+
+function go(v) {
+  document.querySelectorAll('nav button').forEach(b => b.classList.toggle('on', b.dataset.v === v));
+  ['dash','masuk','keluar','status','hist'].forEach(x => $('v-' + x).classList.toggle('hide', x !== v));
+  $('hd').textContent = {dash:'Dashboard',masuk:'Barang Masuk',keluar:'Barang Keluar',status:'Status Kontainer',hist:'Riwayat'}[v];
+  window.scrollTo(0, 0);
+  if (v === 'dash') loadDash(); else if (v === 'hist') loadHist(); else if (v === 'status') loadStatus();
+  else { FOTO = ''; $('v-' + v).innerHTML = '<div class="card">' + (v === 'keluar' ? '<div class="pickbox"><label>⚡ Pilih dari barang yang sudah masuk</label><select id="pick" onchange="fillFrom(this.value)"><option value="">Memuat…</option></select></div>' : '') + formHTML('f' + v, v, {}) + `<button class="btn ${v === 'masuk' ? 'in' : 'out'}" id="${v}btn" onclick="save('${v}')">Simpan</button><div class="err" id="${v}err"></div></div>`; if (v === 'keluar') loadPicker(); }
+}
+let PICK = [];
+async function loadPicker() {
+  try {
+    STAT = await run('getStatus', T);
+    PICK = STAT.filter(s => s.status === 'Di Dalam');
+    const el = $('pick'); if (!el) return;
+    el.innerHTML = PICK.length ? '<option value="">— Pilih kontainer —</option>' + PICK.map((s, i) => `<option value="${i}">${esc(s.kontainer)} · ${esc(s.barang)} · ${esc(s.jumlah)} unit</option>`).join('')
+      : '<option value="">Tidak ada kontainer di dalam (isi manual)</option>';
+  } catch (e) { const el = $('pick'); if (el) el.innerHTML = '<option value="">Gagal memuat (isi manual)</option>'; }
+}
+function fillFrom(i) {
+  const s = PICK[i]; if (!s) return;
+  [['k', s.kontainer], ['b', s.barang], ['j', s.jumlah]].forEach(([f, v]) => { const el = $('fkeluar' + f); el.value = v; el.classList.remove('flash'); void el.offsetWidth; el.classList.add('flash'); });
+  $('fkeluare').focus();
+}
+
+async function loadDash() {
+  $('v-dash').innerHTML = skel();
+  try {
+    const d = await run('getDashboard', T);
+    let k = 0; const c = (i, bg, n, l) => `<div class="card" style="--i:${k++}"><div class="ico" style="background:${bg}">${i}</div><div class="n" data-n="${n}">0</div><div class="l">${l}</div></div>`;
+    $('v-dash').innerHTML = `<div class="grid">${c('🏭','#1f6feb22',d.di_gudang,'Kontainer di dalam')}${c('📦','#1f6feb22',d.totalMasuk,'Total masuk')}${c('📥','#1a9d5c22',d.masukHariIni,'Masuk hari ini')}${c('📤','#e5712b22',d.keluarHariIni,'Keluar hari ini')}</div>
+    <div class="card" style="--i:4"><button class="btn in" style="margin:0 0 10px" onclick="go('masuk')">+ Catat Barang Masuk</button><button class="btn out" style="margin:0" onclick="go('keluar')">+ Catat Barang Keluar</button></div>`; countUp();
+  } catch (e) { $('v-dash').innerHTML = '<div class="card err">' + esc(e.message) + '</div>'; }
+}
+
+function countUp() {
+  document.querySelectorAll('[data-n]').forEach(el => { const to = +el.dataset.n, t0 = performance.now();
+    (function f(t) { const p = Math.min(1, (t - t0) / 800); el.textContent = Math.round(to * (1 - Math.pow(1 - p, 3))); if (p < 1) requestAnimationFrame(f); })(t0); });
+}
+const skel = () => '<div class="sk"></div><div class="sk" style="animation-delay:.1s"></div><div class="sk" style="animation-delay:.2s"></div>';
+function formHTML(p, t, v) {
+  return `<label>No. Kontainer</label><input id="${p}k" value="${esc(v.kontainer || '')}" placeholder="MSKU1234567" autocapitalize="characters">
+  <label>Nama Barang</label><input id="${p}b" value="${esc(v.barang || '')}">
+  <label>Jumlah</label><input id="${p}j" value="${esc(v.jumlah || '')}" type="number" inputmode="numeric" min="1">
+  <label>${t === 'masuk' ? 'Asal / No. Truk' : 'Tujuan'}</label><input id="${p}e" value="${esc(v.ket || '')}">
+  <label>Foto bukti barang / segel ${v.id ? '(kosongkan jika tidak diganti)' : ''}</label><input type="file" accept="image/*" capture="environment" onchange="pick(event,'${p}')">
+  <img id="${p}img" class="pv hide">`;
+}
+function read(p) { return { kontainer: $(p+'k').value.trim(), barang: $(p+'b').value.trim(), jumlah: $(p+'j').value, ket: $(p+'e').value.trim(), foto: FOTO }; }
+function check(d, t) {
+  if (d.kontainer.length < 4) return 'No. kontainer minimal 4 karakter';
+  if (!d.barang) return 'Nama barang wajib diisi';
+  if (!/^[1-9]\d*$/.test(d.jumlah)) return 'Jumlah harus bilangan bulat > 0';
+  if (!d.ket) return (t === 'masuk' ? 'Asal / No. Truk' : 'Tujuan') + ' wajib diisi';
+  return '';
+}
+function pick(ev, p) {
+  const f = ev.target.files[0]; if (!f) return;
+  const r = new FileReader();
+  r.onload = () => { const im = new Image(); im.onload = () => {
+    const s = Math.min(1, 800 / Math.max(im.width, im.height)), c = document.createElement('canvas');
+    c.width = im.width * s; c.height = im.height * s; c.getContext('2d').drawImage(im, 0, 0, c.width, c.height);
+    FOTO = c.toDataURL('image/jpeg', .7); const i = $(p + 'img'); i.src = FOTO; i.classList.remove('hide'); };
+    im.src = r.result; };
+  r.readAsDataURL(f);
+}
+async function save(t) {
+  const d = read('f' + t), er = $(t + 'err'), m = check(d, t); er.textContent = m; if (m) return;
+  const b = $(t + 'btn'); b.disabled = true; b.textContent = 'Menyimpan…';
+  try { await run('saveEntry', T, t, d); toast('Data tersimpan ✓'); go('dash'); }
+  catch (e) { er.textContent = e.message; b.disabled = false; b.textContent = 'Simpan'; }
+}
+
+async function loadStatus() {
+  $('v-status').innerHTML = skel();
+  try { STAT = await run('getStatus', T); renderStatus(); } catch (e) { $('v-status').innerHTML = '<div class="card err">' + esc(e.message) + '</div>'; }
+}
+function renderStatus() {
+  const list = STAT.filter(s => FIL === 'Semua' || s.status === FIL);
+  $('v-status').innerHTML = `<div class="card" style="--i:0;padding:12px"><div class="chips" style="margin:0;animation:none">${['Semua','Di Dalam','Sudah Keluar'].map(f => `<button class="chip ${f === FIL ? 'on' : ''}" onclick="FIL='${f}';renderStatus()">${f}</button>`).join('')}</div></div>
+  <div class="card" style="--i:1">${list.map((s, i) => `<div class="item" style="--i:${Math.min(i, 8)}"><div><b>${esc(s.kontainer)}</b><div class="l">${esc(s.barang)} · ${esc(s.jumlah)} unit</div><div class="l">Asal/Truk: ${esc(s.asal)}</div></div>
+  <div style="text-align:right"><span class="tag ${s.status === 'Di Dalam' ? 'dalam' : 'luar'}">${s.status === 'Di Dalam' ? '● Di Dalam' : '● Sudah Keluar'}</span><div class="l">${esc(s.tglMasuk.slice(0,10))}</div></div></div>`).join('') || '<div class="empty">Tidak ada data</div>'}</div>`;
+}
+
+async function loadHist() {
+  $('v-hist').innerHTML = skel();
+  try { HIST = await run('getHistory', T); renderHist(); } catch (e) { $('v-hist').innerHTML = '<div class="card err">' + esc(e.message) + '</div>'; }
+}
+function renderHist() {
+  $('v-hist').innerHTML = '<div class="card">' + (HIST.map((r, i) => `<div class="item" style="--i:${Math.min(i, 8)}"><div><span class="tag ${r.tipe}">${r.tipe === 'masuk' ? '📥 Masuk' : '📤 Keluar'}</span>
+  <div><b>${esc(r.kontainer)}</b></div><div class="l">${esc(r.barang)} × ${esc(r.jumlah)}</div><div class="l">${esc(r.ket)} · ${esc(r.petugas)}</div>
+  <div class="acts"><button class="sm" onclick="openEdit('${r.id}')">✏️ Edit</button><button class="sm del" onclick="askDel('${r.id}')">🗑 Hapus</button></div></div>
+  <div class="l" style="text-align:right">${esc(r.tgl.slice(0,16))}${r.foto ? `<br><a href="${esc(r.foto)}" target="_blank">📷 Foto</a>` : ''}</div></div>`).join('') || '<div class="empty">Belum ada data</div>') + '</div>';
+}
+const find = id => HIST.find(r => r.id === id);
+function sheet(html) { $('modal').innerHTML = `<div class="mask" onclick="if(event.target===this)closeM()"><div class="sheet">${html}</div></div>`; }
+function closeM() { $('modal').innerHTML = ''; }
+function openEdit(id) {
+  const r = find(id); FOTO = '';
+  sheet(`<div class="title">Edit data ${r.tipe}</div>${formHTML('e', r.tipe, r)}<button class="btn ${r.tipe === 'masuk' ? 'in' : 'out'}" id="ebtn" onclick="saveEdit('${id}')">Simpan Perubahan</button>
+  <button class="btn ghost" style="margin-top:10px" onclick="closeM()">Batal</button><div class="err" id="eerr"></div>`);
+}
+async function saveEdit(id) {
+  const r = find(id), d = read('e'), m = check(d, r.tipe); $('eerr').textContent = m; if (m) return;
+  const b = $('ebtn'); b.disabled = true; b.textContent = 'Menyimpan…';
+  try { await run('updateEntry', T, r.tipe, id, d); closeM(); toast('Data diperbarui ✓'); loadHist(); }
+  catch (e) { $('eerr').textContent = e.message; b.disabled = false; b.textContent = 'Simpan Perubahan'; }
+}
+function askDel(id) {
+  const r = find(id);
+  sheet(`<div class="title">Hapus data?</div><p class="l">${esc(r.kontainer)} · ${esc(r.barang)} × ${esc(r.jumlah)}<br>Data akan dihapus permanen dari Google Sheet.</p>
+  <button class="btn red" id="dbtn" onclick="doDel('${id}')">Ya, Hapus</button><button class="btn ghost" style="margin-top:10px" onclick="closeM()">Batal</button><div class="err" id="derr"></div>`);
+}
+async function doDel(id) {
+  const r = find(id), b = $('dbtn'); b.disabled = true; b.textContent = 'Menghapus…';
+  try { await run('deleteEntry', T, r.tipe, id); closeM(); toast('Data dihapus'); loadHist(); }
+  catch (e) { $('derr').textContent = e.message; b.disabled = false; b.textContent = 'Ya, Hapus'; }
+}
+show();
+</script></body></html>
