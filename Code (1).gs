@@ -1,13 +1,24 @@
-// Container Tracker v2 - Google Apps Script backend (bound to a Google Sheet)
+// Container Tracker v3 - Apps Script JSON API (bound to a Google Sheet)
 const SS = SpreadsheetApp.getActiveSpreadsheet();
 const H_IN = ['ID','Tanggal','No Kontainer','Nama Barang','Jumlah','Asal/Truk','Petugas','Foto'];
 const H_OUT = ['ID','Tanggal','No Kontainer','Nama Barang','Jumlah','Tujuan','Petugas','Foto'];
 
-function doGet() {
-  return HtmlService.createHtmlOutputFromFile('Index')
-    .setTitle('Container Tracker')
-    .addMetaTag('viewport', 'width=device-width, initial-scale=1');
+// ===== JSON API for the GitHub Pages frontend =====
+const ALLOWED = ['login','logout','getDashboard','getStatus','saveEntry','updateEntry','deleteEntry','getHistory'];
+
+function doGet() { return json_({ ok: true, data: 'Container Tracker API aktif' }); }
+
+function doPost(e) {
+  try {
+    const req = JSON.parse(e.postData.contents);
+    if (ALLOWED.indexOf(req.fn) < 0) throw new Error('Fungsi tidak dikenal');
+    const fn = this[req.fn];
+    return json_({ ok: true, data: fn.apply(null, req.args || []) });
+  } catch (err) {
+    return json_({ ok: false, error: String(err.message || err) });
+  }
 }
+function json_(o) { return ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON); }
 
 // Run once from the editor (safe to run again)
 function setup() {
