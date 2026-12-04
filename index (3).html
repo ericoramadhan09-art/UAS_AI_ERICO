@@ -107,7 +107,7 @@ nav button.on{color:var(--pri);background:#1f6feb14}nav button.on span{animation
 let T = sessionStorage.getItem('tk'), NAMA = sessionStorage.getItem('nm') || '', FOTO = '', HIST = [], STAT = [], FIL = 'Semua';
 const $ = id => document.getElementById(id);
 // >>> Paste your Apps Script Web app URL (ends with /exec) here <<<
-const API_URL = 'PASTE_WEB_APP_URL_HERE';
+const API_URL = 'https://script.google.com/macros/s/AKfycbxHq3CCdpQkkEHApZBte4vRs-GMiihS8Y33LiSuNB0grVZgr7KGWi_55ED93lz7SYWR/exec';
 const run = async (fn, ...args) => {
   if (API_URL.includes('PASTE_')) throw new Error('API_URL belum diisi di index.html');
   let j;
